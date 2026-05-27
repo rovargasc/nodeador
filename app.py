@@ -1,4 +1,4 @@
-from flask import Flask, request, jsonify, render_template
+from flask import Flask, request, jsonify
 from flask_cors import CORS
 
 app = Flask(__name__)
@@ -395,7 +395,13 @@ def generar_explicacion(rol, conocimiento_ia, programacion, objetivos, tiempo, r
 
 @app.route("/")
 def home():
-    return render_template("index.html")
+    return jsonify({
+        "api": "Nodeador",
+        "endpoints": {
+            "GET /rutas": "Lista todas las rutas disponibles",
+            "POST /nodeador": "Recibe perfil y devuelve ruta recomendada",
+        }
+    })
 
 
 @app.route("/nodeador", methods=["POST"])
